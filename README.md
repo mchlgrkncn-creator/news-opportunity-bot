@@ -15,3 +15,12 @@ Haber bazlı fırsatları araştıran bağımsız bot. **Araştırma aşaması: 
 
 ## Geliştirme sırası
 1. Haber toplama 2. Sınıflandırma 3. Geçmiş DB 4. Olay bazlı backtest 5. Sinyal motoru 6. Demo 7. İstatistiksel doğrulama 8. (Başarılıysa) küçük sermaye canlı
+
+## Canlı izleyici (kağıt işlem, gerçek emir yok)
+
+```
+python3 live/watcher.py            # sürekli çalışır, her 30 sn kontrol
+python3 live/watcher.py --report   # kağıt işlem özeti
+```
+
+Veritabanı: `data/news_bot.db` (C modelinden ayrı).

@@ -17,5 +17,6 @@ for SL in (0.10,0.15,0.25,None):
                 if SL and x[2]>=pe*(1+SL): r=-SL; break
             if r is None: continue
             res.append(r-fee)
+    if not res: print(f"stop={SL} tut={hold}s veri yok"); continue
     w=sum(1 for r in res if r>0)
     print(f"stop={SL} tut={hold}s n={len(res)} ort={st.mean(res)*100:.2f}% medyan={st.median(res)*100:.2f}% kazanan={w}/{len(res)} toplam={sum(res)*100:.0f}%")

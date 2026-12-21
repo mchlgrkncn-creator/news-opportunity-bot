@@ -40,6 +40,7 @@ for i,e in enumerate(ev):
         rows.append(r)
 json.dump(rows,open(sys.argv[3],'w'))
 def s(key):
+    if not [r for r in rows if r.get(key) is not None]: return f"{key}: veri yok"
     v=[r[key] for r in rows if r.get(key) is not None]
     neg=sum(1 for x in v if x<0)
     return f"{key:10s} n={len(v):3d} ort={st.mean(v)*100:7.2f}% medyan={st.median(v)*100:7.2f}% düşen={neg}/{len(v)}"

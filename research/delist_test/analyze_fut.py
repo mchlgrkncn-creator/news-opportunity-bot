@@ -32,7 +32,7 @@ for i,e in enumerate(ev):
         pe=px_at(k,t+5*M)  # realistic entry: first 15m open >=5min after
         if not (p0 and pe): continue
         bt0=px_before(b['k15'],t); bte=px_at(b['k15'],t+5*M)
-        r={'tok':tok,'date':dt.datetime.utcfromtimestamp(t/1000).strftime('%Y-%m-%d %H:%M'),
+        r={'tok':tok,'date':dt.datetime.fromtimestamp(t/1000,dt.timezone.utc).strftime('%Y-%m-%d %H:%M'),
            'pre24':p0/p_pre24-1,'jump5':(p5/p0-1) if p5 else None,'jump_entry':pe/p0-1}
         for h in (1,4,24,72):
             ph=px_at(k,t+5*M+h*H); bh=px_at(b['k15'],t+5*M+h*H)
